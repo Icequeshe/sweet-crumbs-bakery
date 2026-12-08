@@ -1,4 +1,4 @@
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
       <img
@@ -20,7 +20,10 @@ function ProductCard({ product }) {
             KSh {product.price.toLocaleString("en-KE")}
           </span>
 
-          <button className="add-button">
+          <button
+            className="add-button"
+            onClick={() => onAddToCart(product)}
+          >
             Add to Cart
           </button>
         </div>
